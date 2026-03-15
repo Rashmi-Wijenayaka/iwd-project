@@ -1,0 +1,16 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: "nextjs-app"
+    static_configs:
+      # Next.js app running on host (use host.docker.internal for Docker Desktop)
+      - targets: ["host.docker.internal:3000"]
+    metrics_path: /api/metrics
+    scrape_interval: 10s
+
+  # Optional: scrape Prometheus itself
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
